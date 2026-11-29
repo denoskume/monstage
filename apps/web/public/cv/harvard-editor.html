@@ -1188,7 +1188,7 @@ function hvImport(plan){
  src.querySelectorAll('.skills .skill-title,.skills .skill-bullet').forEach(x=>{
   const value=x.textContent.trim();if(value)skills.append(hvMake('hv-paragraph',x.classList.contains('skill-title')?value.toUpperCase():'• '+value));
  });
- replaceSheet(doc.outerHTML);note('Contenu copié depuis CV '+plan+'. CV original inchangé.');
+ replaceSheet(doc.outerHTML);note('Contenu copié depuis CV '+plan+'.');
 }
 for(const [id,callback] of Object.entries({
  'hv-add-section':harvardAddSection,'hv-add-entry':harvardAddEntry,'hv-add-bullet':()=>harvardAddBullet(),
