@@ -1,3 +1,4 @@
+
 """Validate the 40 daily lessons and Python syntax without running model training."""
 import ast
 import json
