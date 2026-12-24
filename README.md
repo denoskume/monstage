@@ -1,71 +1,150 @@
 # MonStage
 
-**Internship discovery, application tracking and CV preparation in one workspace.**
+**Web Development · Internship Search · Application Tracking · Data Visualization**
 
-MonStage is a responsive web application for organizing an internship search in France. It brings together opportunity discovery, application tracking, a progress dashboard and a CV editing workspace.
+[![React](https://img.shields.io/badge/React-Frontend-149ECA?logo=react&logoColor=white)](https://react.dev/) [![TypeScript](https://img.shields.io/badge/TypeScript-Application-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/) [![Vite](https://img.shields.io/badge/Vite-Build-646CFF?logo=vite&logoColor=white)](https://vite.dev/) [![Google Apps Script](https://img.shields.io/badge/Google%20Apps%20Script-API-4285F4?logo=google&logoColor=white)](https://developers.google.com/apps-script) [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Deployment-222222?logo=github&logoColor=white)](https://pages.github.com/)
 
-> **Project scope:** The public repository documents a React frontend backed by a read-only Google Apps Script API. The additional private workspace features shown below are documented from application screenshots; their implementation and deployment are not independently verified in the public `main` branch.
+A responsive platform for **discovering internship opportunities, prioritizing applications, monitoring recruitment progress and preparing CV documents**.
 
-## Features
+**[Repository](https://github.com/denoskume/monstage)** · **[Source Code](https://github.com/denoskume/monstage/tree/main/src)** · **[API Integration](https://github.com/denoskume/monstage/tree/main/apps-script)** · **[Security](SECURITY.md)**
 
-### Internship offers
+---
 
-The **Offres** interface provides:
+## Project at a Glance
+
+| Main modules | Frontend | Data integration | Deployment |
+|:---:|:---:|:---:|:---:|
+| **Offers · Dashboard · CV Studio** | **React + TypeScript** | **Google Sheets + Apps Script** | **GitHub Pages** |
+
+The public `main` branch documents the internship-discovery frontend, a read-only data integration and deployment. The dashboard, CV editor and private sign-in are additionally shown in screenshots of the broader MonStage workspace. Their implementation in the public branch has **not** been independently verified.
+
+## Contents
+
+- [Overview](#overview)
+- [Main Features](#main-features)
+- [Application Interfaces](#application-interfaces)
+- [System Architecture](#system-architecture)
+- [Technologies and Project Structure](#technologies-and-project-structure)
+- [Installation and Usage](#installation-and-usage)
+- [Testing and Deployment](#testing-and-deployment)
+- [Security and Privacy](#security-and-privacy)
+- [Limitations and Future Work](#limitations-and-future-work)
+- [References and Author](#references-and-author)
+
+---
+
+## Overview
+
+Searching for an internship requires managing multiple activities: finding relevant openings, comparing positions, preparing application documents, submitting applications and tracking replies or follow-ups. When these steps are scattered across job boards, spreadsheets and documents, it becomes difficult to maintain a clear view of progress.
+
+**MonStage** brings these activities together in a structured web workspace. The project combines a job-board-style interface with opportunity management and visual monitoring of an internship campaign.
+
+### Project objectives
+
+1. **Discover:** Browse and filter internship opportunities in France.
+2. **Prioritize:** Identify relevant offers and maintain a shortlist.
+3. **Track:** Organize applications, responses, follow-ups and interviews.
+4. **Prepare:** Work on CV versions for different types of positions.
+5. **Review:** Use dashboard indicators to understand application progress.
+
+### Main challenges
+
+| Challenge | Approach |
+|---|---|
+| Opportunities spread across sources | Centralized offer browsing and detail views |
+| Difficulty prioritizing openings | Search, filters, sorting and relevance-oriented ranking |
+| Applications requiring regular follow-up | Application pipeline and status dashboard |
+| Different CV needs for different roles | Multi-document CV editing workspace |
+| Private operational information | Read-only sanitized API and private-workspace sign-in interface |
+| Desktop and mobile usability | Responsive offer browsing and mobile layouts |
+
+## Main Features
+
+### 1. Internship discovery
+
+The **Offres** interface displays internship listings with company, position, location and publication information. Users can:
 
 - Search by job title, skill or company.
-- Filters and sorting by publication date.
-- Offer cards with company, position, location and publication information.
-- A detailed offer panel and an application action.
-- Bookmarking, sharing and a **J'ai postulé** action.
-- An entry point to **Préparer ma candidature**.
-- A recommended-opportunities view.
+- Filter and sort offers, including by recent publication.
+- Read offer details in a dedicated panel.
+- Bookmark or share opportunities.
+- Open an application action and mark an offer as already applied to.
+- Access **Préparer ma candidature** from an offer.
 
-The public repository also describes a shortlist, an application pipeline, a **Pour moi** ranking and mobile offer-detail views.
+The public frontend documentation also describes a shortlist, a **Pour moi** ranking, a desktop split view and a mobile one-column browsing experience.
 
-### Application dashboard
+### 2. Application tracking and dashboard
 
-The **Dashboard** screenshot shows:
+The **Dashboard** interface presents a campaign overview with:
 
-- Total opportunities and opportunities still to apply for.
-- Applications sent, response rate and interview count.
+- Total identified opportunities and opportunities still to apply for.
+- Applications sent and responses received.
+- Response rate and interview count.
 - Follow-up activity.
-- A campaign chart comparing identified offers, sent applications and opportunities not applied to.
-- A dossier-status donut chart.
-- Campaign and recent-period controls.
+- A time-series chart of identified, applied-to and unapplied opportunities.
+- A donut chart showing the distribution of dossier statuses.
+- Controls for different campaign or recent-period views.
 
-**Illustrative snapshot (24 December 2026):** 125 opportunities, 14 applications sent, a displayed 36% response rate and 1 interview. These are example values from the screenshot, not live project metrics.
+**Screenshot example:** the captured dashboard displays **125 opportunities**, **14 applications sent**, a **36% response rate** and **1 interview**. These figures describe a point-in-time personal campaign, not an evaluation result or a permanent application statistic.
+
+### 3. CV Studio
+
+The **Studio CV** screenshot shows a document workspace for preparing CV versions:
+
+- Create a document or duplicate the active CV.
+- Import a DOCX file.
+- Edit text, styles, paragraphs and layout.
+- Save, download and manage document versions.
+- Switch between named CV variants, including **CV A Vision**, **CV B Data Scientist** and **HarvardATS**.
+
+This section describes the supplied interface; the CV processing internals are not documented by the currently accessible public `main` branch.
+
+### 4. Private workspace access
+
+A separate sign-in screen presents **Google account authentication** for a **Private Workspace** and states that access is restricted to an authorized owner account. The screenshot establishes the intended access experience; it does not, by itself, verify the authorization implementation.
+
+### 5. Responsive browsing and data fallback
+
+The public repository documents layouts from **360px** to desktop widths, a mobile offer-detail view, structural dark-mode support and a cached-data fallback when the API is temporarily unavailable.
+
+## Application Interfaces
+
+The following screens were supplied as visual references. To display them directly on GitHub, add the corresponding files under `docs/assets/` and uncomment the image lines below.
+
+### Offers
+
+Search, filters, internship cards and a selected-offer detail panel.
+
+<!-- ![MonStage offers interface](docs/assets/offers_screen.png) -->
+
+### Dashboard
+
+Application indicators, campaign progression chart and dossier-status distribution.
+
+<!-- ![MonStage application dashboard](docs/assets/dashboard.png) -->
 
 ### CV Studio
 
-The **Studio CV** interface supports document-oriented application preparation, including:
+Document editing, CV variants, import and version controls.
 
-- Creating a document or copying the active CV.
-- Importing DOCX files.
-- Editing text, paragraph formatting and document layout.
-- Managing multiple CV documents and versions.
-- Saving and downloading documents.
-- Working with named CV variants such as **CV A Vision**, **CV B Data Scientist** and **HarvardATS**.
+<!-- ![MonStage CV Studio](docs/assets/cv_workspace.png) -->
 
-These capabilities are visible in the provided interface screenshot; the underlying document-processing implementation has not been verified from the public branch.
+### Private Workspace
 
-### Private workspace sign-in
+Owner-oriented Google sign-in screen.
 
-A separate screenshot shows a **Private Workspace** login screen with a Google sign-in control and a message restricting access to the authorized owner account. The screen confirms the intended owner-only access experience, but not the server-side enforcement mechanism.
+<!-- ![MonStage private workspace sign-in](docs/assets/private_workspace.png) -->
 
-### Responsive experience
+## System Architecture
 
-The public repository documents desktop split-view browsing, mobile single-column navigation, cached-data fallback, layouts from 360px upwards and structural dark-mode support.
-
-## Architecture
-
-The public `main` branch documents this data flow:
+The architecture documented in the public repository is:
 
 ```text
 Private Google Sheet
         |
         v
 Google Apps Script Web App
-(read-only, sanitized JSON/JSONP)
+(read-only sanitized JSON / JSONP)
         |
         v
 React + TypeScript + Vite
@@ -74,25 +153,34 @@ React + TypeScript + Vite
 GitHub Pages
 ```
 
-The private Google Sheet is the operational source of truth. The documented V1 frontend neither scrapes job boards nor writes to the spreadsheet. The private CV Studio and sign-in screens may belong to an expanded workspace whose architecture is not established by this public V1 documentation.
+### Data source
 
-## Technology stack
+A private Google Sheet serves as the operational source of truth for the documented internship records. The public V1 frontend **does not scrape job boards or write to the Sheet**.
 
-| Area | Technology |
-| --- | --- |
+### API integration
+
+The Apps Script Web App returns only approved, sanitized fields. It uses JSON for standard requests and a validated JSONP callback for the documented Apps Script browser transport case. Sensitive notes and credentials are excluded from the public payload.
+
+### Frontend
+
+React and TypeScript provide the interface. Vite handles development and production builds. The documented GitHub Pages configuration uses **HashRouter** and a `/monstage/` base path.
+
+**Architecture boundary:** the screenshots of the private workspace, extended dashboard and CV Studio may represent an expanded application version. Their backend and access-control architecture should not be assumed to be identical to the public V1 data flow.
+
+## Technologies and Project Structure
+
+| Area | Technologies |
+|---|---|
 | Frontend | React, TypeScript |
-| Build tooling | Vite |
-| Data source | Private Google Sheet |
-| API integration | Google Apps Script |
-| Browser data transport | JSON / validated JSONP |
-| Routing | HashRouter |
+| Build and development | Vite, npm |
+| Data source | Google Sheets |
+| Integration | Google Apps Script, JSON / JSONP |
+| Client routing | HashRouter |
 | End-to-end testing | Playwright |
 | Hosting | GitHub Pages |
-| Deployment automation | GitHub Actions |
+| Automation | GitHub Actions |
 
-## Repository structure
-
-The public `main` branch contains:
+The public `main` branch has the following top-level structure:
 
 ```text
 monstage/
@@ -118,9 +206,17 @@ monstage/
 └── vite.config.ts
 ```
 
-## Run locally
+- **`src/`** contains frontend application code.
+- **`apps-script/`** contains the read-only Google Apps Script integration and deployment documentation.
+- **`e2e/`** contains end-to-end test assets.
+- **`.github/`** contains repository automation.
+- **`public/`** contains public frontend assets.
 
-**Requirements:** Node.js 22+ and npm.
+## Installation and Usage
+
+**Requirements:** Node.js 22+, npm and Git.
+
+### 1. Clone and install
 
 ```bash
 git clone https://github.com/denoskume/monstage.git
@@ -128,21 +224,47 @@ cd monstage
 npm install
 ```
 
-Create `.env.local` from `.env.example` (on Windows Command Prompt, use `copy .env.example .env.local`). Configure the endpoint:
+### 2. Configure the API
 
-```env
+Copy `.env.example` to `.env.local`:
+
+```bash
+# Linux / macOS
+cp .env.example .env.local
+```
+
+```powershell
+# Windows PowerShell
+Copy-Item .env.example .env.local
+```
+
+Set the Apps Script Web App endpoint in `.env.local`:
+
+```dotenv
 VITE_MONSTAGE_API_URL=https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec
 ```
 
-Then start the frontend:
+The endpoint must be configured separately. See [Apps Script deployment instructions](apps-script/README.md). Never commit the spreadsheet ID or credentials.
+
+### 3. Run the frontend
 
 ```bash
 npm run dev
 ```
 
-A working live-data connection requires a separately deployed and appropriately configured Apps Script Web App. See [`apps-script/README.md`](apps-script/README.md) for deployment instructions. Do not commit private spreadsheet identifiers or credentials.
+The development server displays its local address in the terminal.
 
-## Tests and build
+### 4. Build for production
+
+```bash
+npm run build
+```
+
+## Testing and Deployment
+
+### Tests
+
+The public README documents these commands:
 
 ```bash
 npm test
@@ -150,44 +272,59 @@ npm run build
 npm run test:e2e
 ```
 
-The public README documents end-to-end coverage for desktop Chrome, Pixel 7 and a 360 × 800 viewport, including horizontal-overflow checks. These commands and coverage are documented in the repository; no test run is claimed here.
+The documented E2E suite targets **desktop Chrome**, **Pixel 7** and a **360 × 800 viewport**, including horizontal-overflow checks. No passing test count or execution result is claimed here.
 
-## Deployment
+### GitHub Pages
 
-The public repository documents automatic GitHub Pages deployment from `main` through `.github/workflows/deploy-pages.yml`.
+The documented deployment uses `.github/workflows/deploy-pages.yml` on the `main` branch.
 
-- In **Settings → Pages**, select **GitHub Actions** as the build and deployment source.
-- Set repository variable `VITE_MONSTAGE_API_URL` to the deployed Apps Script `/exec` endpoint.
-- Vite uses `/monstage/` as its base path.
-- HashRouter supports client-side navigation on GitHub Pages.
+1. In GitHub, select **Settings → Pages → Build and deployment → GitHub Actions**.
+2. Set the repository variable `VITE_MONSTAGE_API_URL` to the deployed Apps Script `/exec` URL.
+3. Use the configured `/monstage/` Vite base path and HashRouter navigation.
 
-## Privacy and security
+## Security and Privacy
 
-- Keep the Google Sheet private.
-- Never commit `.env.local`, credentials, OAuth secrets or spreadsheet identifiers.
-- Expose only approved, sanitized fields through the read-only API.
-- Exclude private notes and personal information from the public payload.
-- Treat the private-workspace sign-in screen as a UI demonstration until its authorization enforcement is independently reviewed.
+The documented public integration is **read-only**. The repository should not contain:
 
-See [`SECURITY.md`](SECURITY.md) and [`apps-script/README.md`](apps-script/README.md).
+- Private Google Sheet identifiers.
+- Google or OAuth credentials.
+- Write-capable API secrets.
+- `.env.local` or private operational notes.
+- Personal information not approved for the public API.
 
-## Screenshots
+The private login screenshot shows an owner-only sign-in intention. A production security claim would require verification of the authentication and authorization logic, not only the login interface.
 
-The following interfaces were provided as screenshots of the application. Add the image files to `docs/assets/` before enabling the Markdown image references in the repository.
+See [Security policy](SECURITY.md) and [API documentation](apps-script/README.md).
 
-- **Offers:** search, filters and offer details (`offers_screen.png`).
-- **Dashboard:** campaign activity and application statistics (`dashboard.png`).
-- **CV Studio:** document editor and CV variants (`cv_workspace.png`).
-- **Private Workspace:** Google sign-in screen (`private_workspace.png`).
+## Limitations and Future Work
 
-## Project status
+### Current boundaries
 
-MonStage combines a publicly documented internship-discovery frontend with screenshots of a broader private workspace. The latter include an enhanced dashboard, CV Studio and owner sign-in. Their code-level integration with the public branch remains to be verified.
+- The public V1 API exposes sanitized read-only data; it is not a job-board scraping service.
+- The publicly documented architecture does not establish the internals of the expanded CV Studio and private workspace.
+- Dashboard figures are personal, time-dependent activity indicators rather than benchmark results.
+- A working live-data setup requires an independently deployed Apps Script endpoint and access to the underlying data source.
 
-## Author
+### Potential improvements
 
-**Denos Kume**  
-MSc student, Control and Robotics, Data Science, Signal and Image Processing (DASSIP)  
+- Verify and document the expanded private-workspace architecture in the repository.
+- Add confirmed screenshots and deployment details for the extended modules.
+- Extend application analytics and follow-up workflows.
+- Improve relevance ranking and mobile usability through further testing.
+
+These are proposed directions, not claims of completed functionality.
+
+## References and Author
+
+### Project documentation
+
+1. [MonStage repository](https://github.com/denoskume/monstage)
+2. [Public README](https://github.com/denoskume/monstage/blob/main/README.md)
+3. [Google Apps Script integration](https://github.com/denoskume/monstage/tree/main/apps-script)
+4. [Security policy](SECURITY.md)
+
+### Author
+
+**[Denos Kume](https://github.com/denoskume)**  
+MSc Control and Robotics, Data Science, Signal and Image Processing (DASSIP)  
 Centrale Nantes, France
-
-[GitHub profile](https://github.com/denoskume) · [Project repository](https://github.com/denoskume/monstage)
