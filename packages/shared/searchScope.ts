@@ -1,3 +1,4 @@
+
 /** Two-plan internship discovery: 30 target groups in France, identical for A and B. */
 export interface ScopeOffer {
   id?: string | null;
