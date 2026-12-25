@@ -1,4 +1,3 @@
-
 # MonStage
 
 **Web Development · Internship Search · Application Tracking · Data Visualization**
