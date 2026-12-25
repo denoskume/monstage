@@ -8,7 +8,7 @@
 
 MonStage is a responsive web workspace for **discovering internship opportunities, preparing CVs, managing applications and monitoring recruitment progress**.
 
-**[Application](https://denoskume.github.io/monstage/)** · **[API Integration](https://github.com/denoskume/monstage/tree/main/apps-script)** · **[Security](SECURITY.md)**
+**[Application](https://denoskume.github.io/monstage/)** · **[API Integration](https://github.com/denoskume/monstage/tree/main/integrations/apps-script)** · **[Authentication](apps/web/src/auth)** · **[API Gateway](apps/worker)**
 
 ---
 
@@ -214,7 +214,7 @@ Start the development server:
 npm run dev
 ```
 
-For API setup, see [apps-script/README.md](apps-script/README.md).
+For API setup, see [Apps Script integration](integrations/apps-script).
 
 ## Testing and Deployment
 
@@ -226,7 +226,7 @@ npm run test:e2e
 
 The E2E suite covers desktop Chrome, Pixel 7 and a **360 × 800** viewport, including horizontal-overflow checks.
 
-GitHub Pages deployment is configured through `.github/workflows/deploy-pages.yml` on `main`. Set **Settings → Pages → Build and deployment → GitHub Actions**, and configure the repository variable `VITE_MONSTAGE_API_URL` with the deployed Apps Script `/exec` endpoint. The Vite base path is `/monstage/`.
+GitHub Pages deployment is configured through [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) on `main`. Set **Settings → Pages → Build and deployment → GitHub Actions**, and configure the repository variable `VITE_MONSTAGE_API_URL` with the deployed Apps Script `/exec` endpoint. The Vite base path is `/monstage/` (see [Vite configuration](apps/web/vite.config.ts)).
 
 ## Security and Privacy
 
@@ -238,7 +238,7 @@ The data API exposes approved, sanitized fields and excludes private notes and c
 - `.env.local` and private operational notes.
 - Personal information not approved for public exposure.
 
-See [SECURITY.md](SECURITY.md).
+See the [authentication implementation](apps/web/src/auth) and [API gateway](apps/worker).
 
 ## Limitations and Future Work
 
@@ -260,8 +260,8 @@ See [SECURITY.md](SECURITY.md).
 ### Documentation
 
 1. [MonStage repository](https://github.com/denoskume/monstage)
-2. [Google Apps Script integration](https://github.com/denoskume/monstage/tree/main/apps-script)
-3. [Security policy](SECURITY.md)
+2. [Google Apps Script integration](https://github.com/denoskume/monstage/tree/main/integrations/apps-script)
+3. [Authentication and access control](apps/web/src/auth)
 
 ### Author
 
