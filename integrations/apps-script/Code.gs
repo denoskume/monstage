@@ -1,3 +1,4 @@
+
 function normalizeText_(value) {
   if (value === null || value === undefined || value === '') return null;
   return String(value).trim();
