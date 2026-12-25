@@ -9,6 +9,7 @@ export function readSessionToken(): string | null {
   }
 }
 
+
 export function writeSessionToken(token: string): void {
   sessionStorage.setItem(TOKEN_KEY, token);
 }
